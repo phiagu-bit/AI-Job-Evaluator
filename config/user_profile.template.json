@@ -1,0 +1,86 @@
+{
+  "name": "<YOUR_NAME>",
+  "personal": {
+    "graduation_date": "<YYYY-MM>",
+    "target_market": "<目标城市,如:上海 / Shanghai>",
+    "currently_in": "<当前所在地>"
+  },
+  "education": [
+    {
+      "level": "如本科 / Bachelor",
+      "school": "<学校名>",
+      "major": "<专业>",
+      "field_category": "<学科大类>",
+      "notes": "<可选:其他备注,如奖项 / 成绩排名>"
+    },
+    {
+      "level": "如硕士，没有可以删去",
+      "school": "<学校名>",
+      "major": "<专业>",
+      "status": "<是否在读>"
+    }
+  ],
+  "experience": [
+    {
+      "company": "<公司名>",
+      "role": "<职位>",
+      "type": "internship / freelance / fulltime",
+      "highlights": [
+        "<3 条以内的工作亮点,每条 ≤ 30 字>",
+        "<另一条>"
+      ]
+    }
+  ],
+  "skills": {
+    "technical": [
+      "<例:Python 基础>",
+      "<例:理解 LLM 工作原理>"
+    ],
+    "product": [
+      "<例:用户研究>",
+      "<例:服务蓝图>"
+    ],
+    "design": [
+      "<例:Figma>"
+    ],
+    "other": [
+      "<例:多语言能力>"
+    ]
+  },
+  "awards": [
+    {
+      "name": "<奖项名>",
+      "event": "<获奖机构 + 年份>",
+      "note": "<可选备注>"
+    }
+  ],
+  "representative_project": {
+    "name": "<代表性项目名>",
+    "context": "<一句话项目背景>",
+    "summary": "<1-3 句话说明项目内容、你的角色、产出>"
+  },
+  "differentiators": [
+    "<差异化优势 1,如:海外生活经验>",
+    "<差异化优势 2,如:跨学科背景>"
+  ],
+  "preferences": {
+    "target_industries": {
+      "<行业 1>": 1.0,
+      "<行业 2>": 0.8,
+      "<行业 3>": 0.6
+    },
+    "target_roles": [
+      "<目标岗位 1>",
+      "<目标岗位 2>"
+    ],
+    "career_attribute": "<职业属性偏好,如:希望有晋升管理空间>"
+  },
+  "dealbreakers": [
+    "<不接受的工作类型 1>",
+    "<不接受的工作类型 2>"
+  ],
+  "language_proficiency": {
+    "<语言 1>": "<水平描述>",
+    "<语言 2>": "<水平描述>"
+  }
+}

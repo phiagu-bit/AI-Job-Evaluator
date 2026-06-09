@@ -1,0 +1,86 @@
+{
+  "verification": {
+    "jd_company": "JD 中明确写出的公司名",
+    "jd_city": "JD 中明确写出的工作城市",
+    "jd_role_title": "JD 中明确写出的职位名",
+    "jd_salary_text": "JD 中明确写出的薪资描述(原样引用,不要解读)",
+    "jd_seniority_text": "JD 中明确写出的资历要求(应届/N 年经验等)"
+  },
+
+  "version": "1.0",
+  "scale": 100,
+  "total_score_range": [0, 100],
+  "dimensions": {
+    "role_fit": {
+      "name": "角色契合度",
+      "weight": 35,
+      "description": "JD 职责落在 PM / 策略光谱上的比例",
+      "scoring_bands": [
+        { "condition": "PM / 策略职责占比 ≥ 70%", "score_range": [30, 35] },
+        { "condition": "PM / 策略职责占比 50-70%", "score_range": [20, 29] },
+        { "condition": "PM / 策略职责占比 30-50%", "score_range": [10, 19] },
+        { "condition": "PM / 策略职责占比 < 30%",  "score_range": [0, 9] }
+      ]
+    },
+    "industry_match": {
+      "name": "行业匹配",
+      "weight": 25,
+      "description": "JD 所在行业与候选人意向行业的匹配度",
+      "scoring_bands": [
+        { "condition": "AI 行业",          "score_range": [25, 25] },
+        { "condition": "SaaS / 互联网",    "score_range": [20, 20] },
+        { "condition": "电商",             "score_range": [15, 15] },
+        { "condition": "其他",             "score_range": [0, 10] }
+      ]
+    },
+    "company_quality": {
+      "name": "企业质量",
+      "weight": 20,
+      "description": "基于 JD 中可观察的信号判断(不联网搜索)",
+      "scoring_bands": [
+        { "condition": "头部公司", "score_range": [16, 20] },
+        { "condition": "知名独角兽 / B 轮以上明星创业公司",    "score_range": [12, 16] },
+        { "condition": "信息不足或一般公司",                  "score_range": [8, 12] },
+        { "condition": "JD 命中红旗",                         "score_range": [0, 7] }
+      ]
+    },
+    "differentiation": {
+      "name": "差异化机会",
+      "weight": 10,
+      "description": "JD 是否主动寻找符合差异性的 PM",
+      "scoring_bands": [
+        { "condition": "明显是", "score_range": [8, 10] },
+        { "condition": "部分是", "score_range": [5, 8] },
+        { "condition": "无",     "score_range": [0, 4] }
+      ]
+    },
+    "salary": {
+      "name": "薪资",
+      "weight": 10,
+      "description": "JD 中给出的月薪范围",
+      "missing_value_score": 5,
+      "scoring_bands": [
+        { "condition": "月薪 ≥ 20k",  "score_range": [10, 10] },
+        { "condition": "15-20k",     "score_range": [6, 9] },
+        { "condition": "10-15k",     "score_range": [1, 5] },
+        { "condition": "< 10k",      "score_range": [0, 0] }
+      ]
+    }
+  },
+  "red_flags": [
+    "All in / 全身心投入 等过度奉献信号",
+    "职责描述超过 8 条且互相之间没有主线(典型的一人当多人用)",
+    "技能要求超过 10 项且跨度过大"
+  ],
+  "hard_filters": {
+    "description": "进入评分前必须满足的硬性条件",
+    "rules": [
+      { "field": "city",              "operator": "equals",          "value": "上海" },
+      { "field": "education_min",     "operator": "at_least",        "value": "本科" },
+      { "field": "experience_years",  "operator": "range",           "value": [0, 3] },
+      { "field": "monthly_salary",    "operator": "range_if_present","value": [10000, 40000] },
+      { "field": "working_language",  "operator": "in",              "value": ["中文", "英文", "中英双语"] }
+    ]
+  },
+  "application_difficulty_levels": ["easy", "medium", "hard", "very_hard"]
+}
